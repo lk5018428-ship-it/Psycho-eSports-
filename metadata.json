@@ -1,0 +1,6 @@
+{
+  "name": "Psycho eSports",
+  "description": "Free Fire India eSports tournament platform with teams, real-time chat, role-based profiles, wallet ledger, leaderboards, and admin management in a monochrome black and white aesthetic.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

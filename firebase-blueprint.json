@@ -1,0 +1,272 @@
+{
+  "entities": {
+    "PlayerProfile": {
+      "title": "Player Profile",
+      "description": "Private player profile with PII isolated to owner and admin.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "freeFireUid": { "type": "string" },
+        "email": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "mainRole": { "type": "string", "enum": ["RUSHER", "SNIPER", "SUPPORT", "IGL", "CAPTAIN"] },
+        "teamId": { "type": "string" },
+        "teamName": { "type": "string" },
+        "matchesPlayed": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "kills": { "type": "integer" },
+        "achievements": { "type": "array" },
+        "avatarUrl": { "type": "string" },
+        "online": { "type": "boolean" },
+        "banned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Set via FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "freeFireUid", "mainRole", "matchesPlayed", "wins", "kills", "online", "banned", "createdAt", "updatedAt"]
+    },
+    "PublicPlayerCard": {
+      "title": "Public Player Card",
+      "description": "Non-PII public player card used for teammate search, invites, and chat directory.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "freeFireUid": { "type": "string" },
+        "mainRole": { "type": "string", "enum": ["RUSHER", "SNIPER", "SUPPORT", "IGL", "CAPTAIN"] },
+        "teamId": { "type": "string" },
+        "teamName": { "type": "string" },
+        "matchesPlayed": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "kills": { "type": "integer" },
+        "online": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "freeFireUid", "mainRole", "matchesPlayed", "wins", "kills", "online", "updatedAt"]
+    },
+    "WalletAccount": {
+      "title": "Wallet Account",
+      "description": "Read-only client wallet account. Balance changes are strictly restricted to admin/server verification.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "balancePaise": { "type": "integer" },
+        "totalDepositedPaise": { "type": "integer" },
+        "totalWithdrawnPaise": { "type": "integer" },
+        "totalRewardsPaise": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "balancePaise", "totalDepositedPaise", "totalWithdrawnPaise", "totalRewardsPaise", "createdAt", "updatedAt"]
+    },
+    "WalletTransaction": {
+      "title": "Wallet Transaction",
+      "description": "Immutable transaction record and pending UPI deposit/withdraw verification requests.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "type": { "type": "string", "enum": ["DEPOSIT_REQUEST", "WITHDRAW_REQUEST", "TOURNAMENT_REWARD", "ENTRY_FEE"] },
+        "amountPaise": { "type": "integer" },
+        "upiId": { "type": "string" },
+        "referenceId": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING_VERIFICATION", "APPROVED", "REJECTED"] },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "type", "amountPaise", "status", "createdAt", "updatedAt"]
+    },
+    "Team": {
+      "title": "Team",
+      "description": "Free Fire eSports team supporting public/private visibility and captain management.",
+      "type": "object",
+      "properties": {
+        "teamCode": { "type": "string" },
+        "name": { "type": "string" },
+        "tag": { "type": "string" },
+        "description": { "type": "string" },
+        "captainId": { "type": "string" },
+        "captainName": { "type": "string" },
+        "visibility": { "type": "string", "enum": ["PUBLIC", "PRIVATE"] },
+        "memberUids": { "type": "array" },
+        "memberCount": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teamCode", "name", "tag", "description", "captainId", "captainName", "visibility", "memberUids", "memberCount", "wins", "createdAt", "updatedAt"]
+    },
+    "TeamMember": {
+      "title": "Team Member",
+      "description": "Member entry within a team roster with assigned eSports role.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "freeFireUid": { "type": "string" },
+        "role": { "type": "string", "enum": ["CAPTAIN", "IGL", "RUSHER", "SNIPER", "SUPPORT"] },
+        "joinedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "freeFireUid", "role", "joinedAt"]
+    },
+    "TeamJoinRequest": {
+      "title": "Team Join Request",
+      "description": "Request to join a team awaiting captain or admin approval.",
+      "type": "object",
+      "properties": {
+        "teamId": { "type": "string" },
+        "teamName": { "type": "string" },
+        "captainId": { "type": "string" },
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "freeFireUid": { "type": "string" },
+        "mainRole": { "type": "string", "enum": ["RUSHER", "SNIPER", "SUPPORT", "IGL", "CAPTAIN"] },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["teamId", "teamName", "captainId", "userId", "displayName", "freeFireUid", "mainRole", "status", "createdAt", "updatedAt"]
+    },
+    "Tournament": {
+      "title": "Tournament",
+      "description": "Competitive Free Fire India tournament across Solo, Duo, Squad, and Clash Squad modes.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "mode": { "type": "string", "enum": ["SOLO", "DUO", "SQUAD", "CLASH_SQUAD"] },
+        "mapName": { "type": "string" },
+        "status": { "type": "string", "enum": ["LIVE", "UPCOMING", "COMPLETED"] },
+        "entryFeePaise": { "type": "integer" },
+        "prizePoolPaise": { "type": "integer" },
+        "maxSlots": { "type": "integer" },
+        "filledSlots": { "type": "integer" },
+        "scheduleLabel": { "type": "string" },
+        "roomInfo": { "type": "string" },
+        "rulesSummary": { "type": "string" },
+        "winnerName": { "type": "string" },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "mode", "mapName", "status", "entryFeePaise", "prizePoolPaise", "maxSlots", "filledSlots", "scheduleLabel", "createdBy", "createdAt", "updatedAt"]
+    },
+    "TournamentRegistration": {
+      "title": "Tournament Registration",
+      "description": "Player registration and match result record under a tournament.",
+      "type": "object",
+      "properties": {
+        "tournamentId": { "type": "string" },
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "freeFireUid": { "type": "string" },
+        "teamId": { "type": "string" },
+        "teamName": { "type": "string" },
+        "mode": { "type": "string", "enum": ["SOLO", "DUO", "SQUAD", "CLASH_SQUAD"] },
+        "status": { "type": "string", "enum": ["REGISTERED", "DISQUALIFIED"] },
+        "placement": { "type": "integer" },
+        "kills": { "type": "integer" },
+        "points": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tournamentId", "userId", "displayName", "freeFireUid", "mode", "status", "placement", "kills", "points", "createdAt", "updatedAt"]
+    },
+    "ChatRoom": {
+      "title": "Chat Room",
+      "description": "Team group chat or private 1:1 direct message room scoped by memberUids.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["TEAM", "DIRECT"] },
+        "title": { "type": "string" },
+        "teamId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "lastMessageText": { "type": "string" },
+        "lastSenderName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "title", "memberUids", "lastMessageText", "lastSenderName", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "Chat Message",
+      "description": "Real-time text and emoji message with denormalized memberUids for rule checks.",
+      "type": "object",
+      "properties": {
+        "roomId": { "type": "string" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "senderRole": { "type": "string" },
+        "text": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["roomId", "senderId", "senderName", "senderRole", "text", "memberUids", "createdAt"]
+    },
+    "Report": {
+      "title": "Report",
+      "description": "Player, team, match, or chat report for admin moderation.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["PLAYER", "TEAM", "MATCH", "CHAT"] },
+        "targetLabel": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["OPEN", "RESOLVED", "DISMISSED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reporterName", "targetType", "targetLabel", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "NotificationItem": {
+      "title": "Notification",
+      "description": "Admin-broadcast tournament, team, wallet, and system announcements.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "body": { "type": "string" },
+        "category": { "type": "string", "enum": ["TOURNAMENT", "TEAM", "WALLET", "SYSTEM"] },
+        "targetScope": { "type": "string", "enum": ["ALL"] },
+        "createdBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "body", "category", "targetScope", "createdBy", "createdAt"]
+    },
+    "LeaderboardEntry": {
+      "title": "Leaderboard Entry",
+      "description": "Season leaderboard row managed by administrators.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "freeFireUid": { "type": "string" },
+        "mainRole": { "type": "string", "enum": ["RUSHER", "SNIPER", "SUPPORT", "IGL", "CAPTAIN"] },
+        "teamName": { "type": "string" },
+        "matchesPlayed": { "type": "integer" },
+        "wins": { "type": "integer" },
+        "kills": { "type": "integer" },
+        "points": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "freeFireUid", "mainRole", "matchesPlayed", "wins", "kills", "points", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": { "$ref": "#/entities/PlayerProfile" }, "description": "Private player profile documents." },
+    "/playerDirectory/{userId}": { "schema": { "$ref": "#/entities/PublicPlayerCard" }, "description": "Public non-PII player directory." },
+    "/wallets/{userId}": { "schema": { "$ref": "#/entities/WalletAccount" }, "description": "Server/admin-controlled wallet balance." },
+    "/walletTransactions/{txId}": { "schema": { "$ref": "#/entities/WalletTransaction" }, "description": "UPI deposit/withdraw requests and reward ledger." },
+    "/teams/{teamId}": { "schema": { "$ref": "#/entities/Team" }, "description": "eSports teams." },
+    "/teams/{teamId}/members/{memberUid}": { "schema": { "$ref": "#/entities/TeamMember" }, "description": "Team roster members." },
+    "/teams/{teamId}/joinRequests/{requestUid}": { "schema": { "$ref": "#/entities/TeamJoinRequest" }, "description": "Team join requests." },
+    "/tournaments/{tournamentId}": { "schema": { "$ref": "#/entities/Tournament" }, "description": "Free Fire tournaments." },
+    "/tournaments/{tournamentId}/registrations/{userId}": { "schema": { "$ref": "#/entities/TournamentRegistration" }, "description": "Tournament registrations and match results." },
+    "/chatRooms/{roomId}": { "schema": { "$ref": "#/entities/ChatRoom" }, "description": "Team group and private DM rooms." },
+    "/chatRooms/{roomId}/messages/{messageId}": { "schema": { "$ref": "#/entities/ChatMessage" }, "description": "Real-time chat messages." },
+    "/reports/{reportId}": { "schema": { "$ref": "#/entities/Report" }, "description": "Moderation reports." },
+    "/notifications/{notificationId}": { "schema": { "$ref": "#/entities/NotificationItem" }, "description": "System and tournament announcements." },
+    "/leaderboard/{entryId}": { "schema": { "$ref": "#/entities/LeaderboardEntry" }, "description": "Global leaderboard standings." }
+  }
+}
